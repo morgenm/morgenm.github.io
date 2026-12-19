@@ -89,24 +89,12 @@ ninja.data = [{
             window.location.href = "/blog/2023/malwarebytes-2017-crackme-stage-1/";
           
         },
-      },{id: "books-the-godfather",
-          title: 'The Godfather',
-          description: "",
-          section: "Books",handler: () => {
-              window.location.href = "/books/the_godfather/";
-            },},{
-        id: 'social-email',
-        title: 'email',
-        section: 'Socials',
-        handler: () => {
-          window.open("mailto:%6D%6F%72%67%65%6E.%77%31%78%6E%70@%73%6C%6D%61%69%6C.%6D%65", "_blank");
-        },
       },{
         id: 'social-github',
         title: 'GitHub',
         section: 'Socials',
         handler: () => {
-          window.open("https://github.com/morgenm# your GitHub user name", "_blank");
+          window.open("https://github.com/morgenm", "_blank");
         },
       },{
         id: 'social-linkedin',
