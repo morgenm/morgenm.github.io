@@ -14060,33 +14060,13 @@
   //
   // `;
 
-  const addBackIn = `
-window.addEventListener('WebComponentsReady', function() {
-  console.warn('WebComponentsReady');
-  const loaderTag = document.createElement('script');
-  loaderTag.src = 'https://distill.pub/template.v2.js';
-  document.head.insertBefore(loaderTag, document.head.firstChild);
-});
-`;
-
   function render(dom) {
-    // pull out template script tag
+    // Keep the locally vendored template.v2.js instead of replacing it with a
+    // remote copy from distill.pub or an unpinned polyfill CDN.
     const templateTag = dom.querySelector('script[src*="template.v2.js"]');
-    if (templateTag) {
-      templateTag.parentNode.removeChild(templateTag);
-    } else {
-      console.debug("FYI: Did not find template tag when trying to remove it. You may not have added it. Be aware that our polyfills will add it.");
+    if (!templateTag) {
+      console.debug("FYI: Did not find the local template.v2.js script tag.");
     }
-
-    // add loader
-    const loaderTag = dom.createElement("script");
-    loaderTag.src = "https://cdnjs.cloudflare.com/ajax/libs/webcomponentsjs/1.0.17/webcomponents-loader.js";
-    dom.head.insertBefore(loaderTag, dom.head.firstChild);
-
-    // add loader event listener to add tempalrte back in
-    const addTag = dom.createElement("script");
-    addTag.innerHTML = addBackIn;
-    dom.head.insertBefore(addTag, dom.head.firstChild);
 
     // create polyfill script tag
     // const polyfillScriptTag = dom.createElement('script');
