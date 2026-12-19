@@ -18,6 +18,9 @@ on:
 #     branches:
 #       - 'master'
 
+permissions:
+  contents: read
+
 jobs:
   build:
     # https://docs.github.com/en/actions/using-workflows/events-that-trigger-workflows#running-a-workflow-based-on-the-conclusion-of-another-workflow
@@ -29,7 +32,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Login
         uses: docker/login-action@v3
