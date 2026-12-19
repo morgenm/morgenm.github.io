@@ -2,14 +2,16 @@
 # Site settings
 # -----------------------------------------------------------------------------
 
-title: Morgen's Blog # the website title
-email: morgen.w1xnp@slmail.me
-description: Morgen's blog covering malware analysis and reverse engineering.
+title: Morgen Malinoski # the website title
+first_name: Morgen
+last_name: Malinoski
+# email:
+description: Application security, reverse engineering writeups, and security projects by Morgen Malinoski.
 footer_text: >
   Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
   Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
   Photos from <a href="https://unsplash.com" target="_blank">Unsplash</a>.
-keywords: malware, malware-analysism, reversing, reverse-engineering, portfolio-website # add your own keywords or leave empty
+keywords: application-security, reverse-engineering, malware-analysis, portfolio
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
 icon: favicon.ico # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
 
@@ -140,7 +142,7 @@ newsletter:
 
 collections:
   books:
-    output: true
+    output: false
   news:
     defaults:
       layout: post
@@ -249,7 +251,7 @@ jekyll-archives:
       tags: "/blog/:type/:name/"
       categories: "/blog/:type/:name/"
   books:
-    enabled: [year, tags, categories] # enables year, tag and category archives (remove if you need to disable one of them).
+    enabled: []
 
 display_tags: ["reverse-engineering", "ctf"] # these tags will be displayed on the front page of your blog
 display_categories: [] # these categories will be displayed on the front page of your blog
@@ -620,9 +622,9 @@ third_party_libraries:
 # Get external JSON data
 # -----------------------------------------------------------------------------
 
-jekyll_get_json:
-  - data: resume
-    json: assets/json/resume.json # it can also be an url
+# jekyll_get_json:
+#   - data: resume
+#     json: assets/json/resume.json # it can also be an url
 
 jsonresume:
   - basics
